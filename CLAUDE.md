@@ -29,7 +29,7 @@ Single-page Next.js 16 (App Router, React 19) portfolio for Oscar Nolen, deploye
 
 **Content layer: `src/content/`.** All copy lives in typed modules, none in components.
 - `types.ts` — `Profile`, `Experience`, `Project`, `SkillGroup`, `Education`, `Research`.
-- `profile.ts` — name, headline, eyebrow, contact links, About paragraphs, the facts sidebar, and per-section titles/ledes.
+- `profile.ts` — name, headline, eyebrow, hero `focus` chips, contact links, About paragraphs, the facts sidebar, and per-section titles/ledes.
 - `experience.ts` — roles; the Ally entry has workstream groups (`items[].heading`), one with `status: 'in-development'`.
 - `projects.ts` — `featured: true` items render as case studies (Problem/Approach/Result); the rest are compact repo cards. `kind: 'work'` projects have no `repoUrl` by design.
 - `skills.ts`, `education.ts` — skill groups (resume categories + Rust) and the VAE research card.

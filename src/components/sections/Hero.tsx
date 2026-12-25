@@ -5,12 +5,6 @@ import { ArrowDownIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/ou
 import { profile } from '@/content'
 import { containerVariants, itemVariants } from '@/lib/motion'
 
-const themes = [
-  'Data integrity across systems',
-  'Event and batch processing',
-  'Agents in production',
-]
-
 export default function Hero() {
   return (
     <section
@@ -83,7 +77,7 @@ export default function Hero() {
           aria-label="Themes"
           className="mt-16 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs text-gray-500 dark:text-gray-400 sm:text-sm"
         >
-          {themes.map((theme) => (
+          {profile.focus.map((theme) => (
             <li key={theme} className="flex items-center gap-2">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary-500" />
               {theme}

@@ -11,11 +11,11 @@ export const projects: Project[] = [
     org: 'Ally Financial',
     featured: true,
     blurb:
-      'A FastAPI and Next.js platform that streamlines decedent servicing for an operations team. Projected to save ~$1M a year.',
+      'A FastAPI and Next.js platform with a LangGraph agent server that an operations team uses to service decedent claims. Projected to save ~$1M a year.',
     problem:
       'When customers pass away, Ally turns off their online services, applies business restrictions, and updates their profile. An operations team handles this for every claim, and the claims have to stay current as their status changes.',
     approach:
-      'I lead the platform and own it in production. Claims come in daily from Salesforce, plus a one-time 24-month backfill (~20K claims, ~1K new each month), and a scheduler on FastAPI keeps every claim current with tiered refreshes based on claim status. The business wanted claims to load quickly, so the dashboard uses indexing, server-side pagination, async batch processing on ECS, and Redis for caching and streaming updates to the UI in real time. A LangGraph agent server on self-hosted RDS executes the servicing operations on each claim, using Textract for document analysis.',
+      'I lead the platform and own it in production, turning what the operations team needs into the design. Claims arrive daily from Salesforce, plus a one-time 24-month backfill (~20K claims, ~1K new each month), and a scheduler on FastAPI keeps each claim current with tiered refreshes by status. The team wanted claims to load quickly, so the dashboard uses indexing, server-side pagination, async batch processing on ECS, and Redis for caching and real-time updates to the UI. A LangGraph agent server on self-hosted RDS then executes the servicing operations on each claim, with Textract for document analysis.',
     result: 'Projected to save ~$1M a year for the operations team.',
     stack: ['FastAPI', 'Next.js', 'Salesforce', 'ECS', 'Redis', 'RDS', 'LangGraph', 'Textract'],
   },
@@ -26,7 +26,7 @@ export const projects: Project[] = [
     org: 'Ally Financial',
     featured: true,
     blurb:
-      "One central registry that resolves many MCP servers under a single host, for Ally's business-facing agent platform.",
+      "A central registry that puts many MCP servers behind one host, authenticated with Okta OAuth, for Ally's business-facing agent platform.",
     problem:
       "The agent platform needed its agents to reach many MCP servers. Security is critical at a bank, so access had to follow Ally's authentication standard rather than each server handling auth on its own.",
     approach:
@@ -46,10 +46,23 @@ export const projects: Project[] = [
       'Fraud alerts arrive on Kafka as a stream. Each one needs its source data retrieved, features computed over it, and a recommendation reasoned out before anything can be published back.',
     approach:
       "I'm the lead engineer. The engine consumes alerts from Kafka, orchestrates retrieval and caching of source data, computes features over that data, triggers a Deep run on the agent platform to reason over them, then polls for the result and publishes a recommendation back to Kafka.",
-    stack: ['Kafka', 'Event processing', 'Deep agents', 'Feature computation'],
+    stack: ['Kafka', 'Deep agents', 'Caching', 'Event-driven orchestration'],
   },
 
   // ---- Personal, featured ----
+  {
+    slug: 'email-agent',
+    title: 'email-agent',
+    kind: 'personal',
+    featured: true,
+    repoUrl: gh('email-agent'),
+    blurb: 'A LangGraph agent that triages Gmail and only takes on more autonomy as it earns it.',
+    problem:
+      'An agent that acts on your inbox has to earn the right to act. One wrong archive or a careless draft costs more trust than the triage saves.',
+    approach:
+      'The agent classifies each incoming message (newsletter, receipt, calendar invite, personal, work, junk) and picks a label, archive, or draft action. Actions sit behind an explicit trust phase that moves from shadow logging up to draft replies, with stats in SQLite and a live dashboard over SSE.',
+    stack: ['LangGraph', 'FastAPI', 'Anthropic API', 'Gmail API', 'SQLite', 'SSE'],
+  },
   {
     slug: 'market-aggregator',
     title: 'Market Data Aggregator',
@@ -95,23 +108,13 @@ export const projects: Project[] = [
 
   // ---- Personal, secondary grid. Blurbs come from each repo's README. ----
   {
-    slug: 'email-agent',
-    title: 'email-agent',
-    kind: 'personal',
-    featured: false,
-    repoUrl: gh('email-agent'),
-    blurb:
-      'A LangGraph agent that triages incoming Gmail: it classifies each message (newsletter, receipt, calendar invite, personal, work, junk) and decides on a label, archive, or draft action. Actions are gated behind an explicit trust phase, from shadow logging up to draft replies, with stats in SQLite and a live dashboard over SSE.',
-    stack: ['LangGraph', 'FastAPI', 'Anthropic API', 'Gmail API', 'SQLite'],
-  },
-  {
     slug: 'schwarzschild-raytracer',
     title: 'Schwarzschild raytracer',
     kind: 'personal',
     featured: false,
     repoUrl: gh('schwarzschild-raytracer'),
     blurb:
-      'A CPU-parallel raytracer in Rust that renders a Schwarzschild black hole by numerically integrating null geodesics through curved spacetime with RK4. It reproduces the shadow, the warped accretion disk, Doppler beaming, and lensed background stars.',
+      'A raytracer in Rust that renders a Schwarzschild black hole by integrating null geodesics through curved spacetime with RK4, parallelized across CPU cores with rayon. It reproduces the shadow, the warped accretion disk, Doppler beaming, and lensed background stars.',
     stack: ['Rust', 'RK4 integration', 'General relativity'],
   },
   {

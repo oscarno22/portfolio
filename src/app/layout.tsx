@@ -14,7 +14,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 })
 
-const title = `${profile.name} — Software Engineer`
+const title = `${profile.name} — Software Engineer, Agentic AI`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
