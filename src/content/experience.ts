@@ -8,7 +8,7 @@ export const experience: Experience[] = [
     start: 'Jan 2025',
     end: 'Present',
     summary:
-      'Lead engineer and production owner across three workstreams: a servicing platform for an operations team, the gateway for our business-facing agent platform, and an event-driven fraud engine.',
+      'Lead engineer and production owner across three workstreams for business-facing teams: a servicing platform for an operations team, the gateway for our agent platform, and an event-driven fraud engine. I translate business needs into technical designs and carry them through release.',
     items: [
       {
         heading: 'Decedent Servicing Platform',

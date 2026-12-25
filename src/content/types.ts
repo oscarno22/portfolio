@@ -78,6 +78,8 @@ export interface Profile {
   headline: string
   /** Small label above the name. */
   eyebrow: string
+  /** Short theme chips shown under the hero headline. */
+  focus: string[]
   location: string
   email: string
   linkedin: string
